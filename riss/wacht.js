@@ -51,6 +51,14 @@ function openYard(during, restoring = false) {
     sky = Welten.set(waves + 1);
     backdrop = sky.night ? "night" : "land";
     p.vx = p.vy = p.inv = p.fire = p.reload = p.cd = 0;
+    for (const tower of fest.towers) {
+      if (!tower) continue;
+      tower.cd = tower.angle = tower.kick = 0;
+      tower.face = 1;
+    }
+    fest.flash = 0;
+    fest.cool = 0.75;
+    fest.shield = 0;
     p.dir = 1;
     p.roll = 0;
     banner = 0;
@@ -80,6 +88,7 @@ function launchWave() {
     change("active");
   } else {
     Reise.save();
+    p.vx = 0;
     fest.shield =
       (fest.castle === 0 ? 15 * fest.level : 0) + 40 * fest.towers.filter((a) => a?.defense === 1).length;
     fest.healing = 5;

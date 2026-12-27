@@ -108,6 +108,7 @@ window.Reise = (() => {
     approach = 0;
     shattered = 0;
     portalPulse = 1;
+    retain(trupp, (u) => u.hp > 0);
     trupp.forEach((u) => {
       u.target = null;
       u.dir = 1;
@@ -117,6 +118,7 @@ window.Reise = (() => {
     toast(Bosse.name(fest.chapter % 4) + " besiegt", 1.65);
   }
   function step(dt) {
+    if (dt <= 0) return;
     t += dt;
     approach += dt;
     banner -= dt;
@@ -166,7 +168,7 @@ window.Reise = (() => {
         score += waves * 75;
         p.hp = p.max;
         p.power *= 1.13;
-        for (const a of trupp) a.hp = a.max;
+        for (const a of [...trupp, ...fest.reserve]) if (a.hp > 0) a.hp = a.max;
         shattered = 0;
         syncBest();
         openYard(false);
