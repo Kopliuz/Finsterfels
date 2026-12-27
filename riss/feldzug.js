@@ -136,8 +136,9 @@ function radar() {
     ctx.stroke();
     ctx.fill();
   }
-  for (const friend of trupp) {
-    ctx.fillStyle = "#62cfff";
+  for (const friend of Helden.allies()) {
+    if (friend.hp <= 0) continue;
+    ctx.fillStyle = trupp.includes(friend) ? "#62cfff" : "#dd81ff";
     ctx.fillRect(pos(friend.x) - 4, 28, 8, 10);
   }
   if (revival <= 0) {

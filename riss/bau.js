@@ -21,7 +21,7 @@ window.Bau = (() => {
   const root = document.createElement("section");
   root.id = "bau";
   root.hidden = true;
-  root.innerHTML = `<div id="places"></div><footer><button id="karte"></button><div class="village"><small id="district"></small><b id="town"></b></div><div class="walk"><span id="directions"></span><small id="status"></small></div><button id="launch">Welle starten »</button></footer>
+  root.innerHTML = `<div id="places"></div><footer><button id="karte"></button><div class="village"><small id="district"></small><b id="town"></b></div><div class="walk"><span id="directions"></span><small id="status"></small></div><button id="rosterPick" title="Kaserne öffnen und die beiden Klassen wählen"></button><button id="launch">Welle starten »</button></footer>
 <div id="shade" hidden><div id="shop" role="dialog" aria-modal="true" aria-labelledby="shopTitle"></div></div><output id="message" hidden></output>`;
   $("world").append(root);
   const stages = [
@@ -82,6 +82,15 @@ window.Bau = (() => {
   function refresh() {
     const i = fest.chapter;
     const troop = trupp.length + " / 4";
+    $("rosterPick").innerHTML = fest.slots
+      .map(
+        (k, j) =>
+          "<span><b>" + (j ? "V" : "T") + "</b> " + units[k][0] + " <i>R" + fest.forge[k] + "</i></span>",
+      )
+      .join("");
+    $("rosterPick").title = fest.midwave
+      ? "Kaserne öffnen und Verstärkung holen"
+      : "Kaserne öffnen und die beiden Klassen wählen";
     setText(
       "district",
       fest.midwave
@@ -89,7 +98,7 @@ window.Bau = (() => {
         : "Dorf " + keyNo(i + 1) + "  /  " + stages[fest.level - 1] + " " + fest.level + "/8",
     );
     setText("town", Reise.title(i));
-    $("karte").disabled = fest.midwave;
+    $("karte").disabled = false;
     $("karte").innerHTML = fest.midwave
       ? "B · Zurück"
       : '<svg viewBox="0 0 24 24"><path d="M1 5l7-3v17l-7 3zm9-3 5 3v17l-5-3zm7 3 6-3v17l-6 3z"/></svg> K · Karte';
@@ -615,8 +624,10 @@ window.Bau = (() => {
     if (b) pick(+b.dataset.site);
   };
   $("karte").onclick = () => {
-    if (!fest.midwave) enter(6);
+    if (fest.midwave) launchWave();
+    else enter(6);
   };
+  $("rosterPick").onclick = () => pick(3);
   $("launch").onclick = () => launchWave();
   shade.onclick = (e) => {
     if (e.target === shade || e.target.closest("[data-back]")) {
