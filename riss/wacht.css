@@ -1,0 +1,210 @@
+﻿#world[data-mode="build"] {
+  cursor: default;
+}
+#world:not([data-mode="active"]) :is(#vitals, #mag, #hint, #bonus, #points, #manage, #revival),
+#world[data-mode="build"] #toast,
+#objective:empty,
+#revival:empty {
+  display: none;
+}
+#fortbar,
+#stocks,
+#objective,
+#manage,
+#aimer,
+#revival {
+  position: absolute;
+  background: #120d25ed;
+  border: 2px solid #100918;
+  box-shadow: -0.16em 0.18em #0d0817;
+  color: #fff4db;
+  transform: skew(-6deg);
+  font: 700 clamp(13px, 1.35vw, 25px) Bar;
+  letter-spacing: 0.025em;
+  padding: 0.35em 0.75em;
+  z-index: 1;
+}
+#fortbar,
+#stocks,
+#objective,
+#revival {
+  pointer-events: none;
+}
+#fortbar {
+  left: 2.5%;
+  top: 3.4%;
+  width: 21%;
+  min-width: 12em;
+}
+#fortinfo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#level {
+  color: #ffdc5a;
+  font: 1.28em Ink;
+  letter-spacing: 0.06em;
+}
+#keepFill {
+  background: linear-gradient(90deg, #14987c, #67ffb1);
+}
+#ward {
+  height: 3px;
+  background: #64dcff;
+}
+#stocks {
+  top: 3.4%;
+  right: 16%;
+  display: flex;
+  gap: 0.92em;
+  align-items: center;
+  min-height: 2.3em;
+}
+#iron {
+  color: #ffc669;
+}
+#steel {
+  color: #86eaff;
+}
+#stocks b:before {
+  content: "◆";
+  margin-right: 0.25em;
+}
+#world #vitals {
+  top: auto;
+  bottom: 4%;
+  left: 19%;
+  width: 13%;
+  font-size: 0.87em;
+}
+#world #hint {
+  bottom: 4%;
+  font-size: 0.86em;
+  left: 54%;
+}
+#objective {
+  left: 50%;
+  transform: translateX(-50%) skew(-5deg);
+  top: 13%;
+  background: #151023df;
+  font-size: 1.35vw;
+  border: 1px solid #ffe4a3;
+  color: #ffefb0;
+}
+#revival {
+  left: 50%;
+  top: 30%;
+  transform: translateX(-50%);
+  font: 2.25vw Ink;
+  color: #ffdc5a;
+}
+#manage,
+#aimer {
+  right: 2.5%;
+  top: 12%;
+  border: 1px solid #ffefce;
+  z-index: 3;
+  font-size: 1.22vw;
+}
+#manage {
+  top: 19%;
+  background: #ffcb27;
+  color: #110d24;
+  border: 2px solid #130822;
+}
+#world #wave {
+  min-width: 21vw;
+  font-size: 1.28vw;
+}
+#bossStatus {
+  margin-top: 0.44em;
+  color: #ffdc68;
+  font: 1.12em Ink;
+  letter-spacing: 0.06em;
+}
+#bossStatus > div:first-child {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+#bossHP {
+  color: #ffefe0;
+  font: bold 0.87em Bar;
+  letter-spacing: 0.02em;
+}
+#bossFill {
+  background: linear-gradient(90deg, #ed3147, #ff932c);
+}
+#world #fps {
+  left: 1%;
+  bottom: 23%;
+}
+#world #view:after {
+  background: linear-gradient(transparent 35%, #25174737 59%, #0b092892);
+}
+#tools {
+  z-index: 4;
+}
+#menu nav .primary {
+  font-size: calc(2.16 * var(--u));
+}
+@media (max-width: 1050px) {
+  #stocks {
+    right: 21%;
+    font-size: 1.46vw;
+  }
+  #fortbar {
+    font-size: 1.55vw;
+  }
+  #tools button {
+    width: 3.7vw;
+    height: 3.7vw;
+    font-size: 2vw;
+  }
+  #world #hint {
+    font-size: 1.26vw;
+    left: 55%;
+  }
+  #world #vitals {
+    left: 21%;
+  }
+}
+@media (max-height: 600px) {
+  #aimer {
+    top: 14%;
+  }
+  #manage {
+    top: 22%;
+  }
+}
+
+#bau button.bp-plot:hover {
+  transform: translateX(-50%);
+}
+#world #view .w-bild {
+  filter: blur(0.95px) saturate(0.94);
+}
+#world #view:after {
+  background: linear-gradient(transparent 25%, #39265317 39%, #2015456b 69%, #120c28aa);
+}
+#world #wave {
+  min-width: 24vw;
+  text-transform: uppercase;
+}
+#world #aimer {
+  min-width: 8.6em;
+}
+#fortbar {
+  width: 23%;
+}
+#world #hint {
+  left: 52%;
+}
+#objective {
+  top: 12%;
+  letter-spacing: 0.03em;
+}
+#tools button {
+  max-width: 3.3vw;
+}

@@ -1,0 +1,136 @@
+﻿/* Fernkulisse. Die scharfe Spielbahn bleibt auf eigenen Ebenen darüber. */
+#world #view {
+  transform: none;
+  filter: none;
+  pointer-events: none;
+  overflow: hidden;
+  isolation: isolate;
+  background: #273657;
+  will-change: auto;
+  --mist: #6c7acc;
+  --cotton: #fff3c9;
+  --tint: #ffb18b;
+  --dust: #ffce63;
+  --aura: #fff2b0;
+}
+#world #view.w-night {
+  --mist: #3349af;
+  --cotton: #aacafa;
+  --tint: #8561bc;
+  --dust: #6dffe4;
+  --aura: #95ecff;
+  background: #12163b;
+}
+#world #view .w-sky {
+  position: absolute;
+  inset: -2% auto auto -1%;
+  width: 118%;
+  height: 111%;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+/* Farbfläche und beweglicher Ausschnitt des jeweiligen Doppelpanoramas. */
+#view .w-bild {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 200%;
+  background-position: 0 0;
+  background-repeat: no-repeat;
+  filter: blur(clamp(0.36px, 0.035vw, 1.05px));
+}
+#view.w-night .w-bild {
+  background-position: 0 100%;
+}
+#view .w-schein {
+  position: absolute;
+  width: 47vh;
+  height: 47vh;
+  translate: -50% -50%;
+  border-radius: 50%;
+  opacity: 0.86;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    circle closest-side,
+    var(--aura),
+    color-mix(in srgb, var(--aura) 43%, transparent) 23%,
+    transparent 84%
+  );
+}
+#view.w-night .w-schein {
+  opacity: 0.57;
+}
+#view .w-wind {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 200%;
+  height: 31%;
+  will-change: transform;
+  opacity: 0.42;
+  color: var(--cotton);
+  filter: blur(0.55px);
+}
+#view .w-wind.w-fern {
+  top: 2%;
+  opacity: 0.39;
+  transform: translateX(-22%);
+}
+#view .w-wind.w-nah {
+  top: 8%;
+  opacity: 0.36;
+  filter: blur(1.7px);
+}
+#view.w-night .w-wind {
+  opacity: 0.23;
+}
+#view .w-wind svg {
+  height: 100%;
+  width: 50%;
+  display: block;
+  float: left;
+}
+#view .w-dunst {
+  position: absolute;
+  inset: 37% -8% 0;
+  will-change: transform;
+  background:
+    radial-gradient(ellipse at 30% 46%, var(--mist), transparent 49%),
+    radial-gradient(ellipse at 72% 45%, var(--mist), transparent 54%);
+  opacity: 0.24;
+}
+#world #view:after {
+  background:
+    linear-gradient(180deg, transparent 28%, #13083612 42%, #130d4966 67%, #0a083a91 80%, #150e2cbd),
+    radial-gradient(ellipse at 50% 30%, transparent 50%, #08053440 91%);
+}
+#world #view canvas.w-staub {
+  width: 100%;
+  height: 80%;
+  z-index: 1;
+  pointer-events: none;
+}
+#world #view canvas.w-vorland {
+  inset: auto auto 18% 0;
+  width: 160%;
+  height: 36%;
+  will-change: transform;
+  pointer-events: none;
+  filter: blur(0.75px);
+}
+#view .w-schatten {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 91% 66%, #ca3a9d77, transparent 34%),
+    linear-gradient(96deg, transparent 18%, #30114746 67%, #21053298);
+  will-change: opacity;
+  pointer-events: none;
+  opacity: 0;
+}
+#world #view.w-klein .w-bild,
+#world #view.w-klein canvas.w-vorland,
+#view.w-klein .w-wind {
+  filter: none;
+}
+#view.w-klein .w-wind.w-nah {
+  display: none;
+}

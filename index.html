@@ -1,0 +1,154 @@
+﻿<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Finsterfels · Rissfeuer</title>
+    <link rel="stylesheet" href="riss/look.css" />
+
+    <link rel="stylesheet" href="riss/welten.css" />
+    <link rel="stylesheet" href="riss/wacht.css" />
+    <link rel="stylesheet" href="riss/feldzug.css" />
+    <link rel="stylesheet" href="riss/bau.css" />
+  </head>
+  <body>
+    <svg style="position: absolute; width: 0; height: 0" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="bolt" viewBox="0 0 24 24"><path d="M11 1H22L14 10H20L3 24L9 14H3Z" /></symbol>
+        <symbol id="play" viewBox="0 0 24 24"><path d="M5 2L22 12L5 22Z" /></symbol>
+        <symbol id="key" viewBox="0 0 24 24">
+          <path
+            d="M1 4H23V20H1ZM4 8H5M9 8H10M14 8H15M19 8H20M4 12H5M9 12H10M14 12H15M19 12H20M7 16H17"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+          />
+        </symbol>
+        <symbol id="setting" viewBox="0 0 24 24">
+          <path d="M2 5H22M2 12H22M2 19H22" stroke="currentColor" stroke-width="2" />
+          <path d="M6 2H10V8H6ZM14 9H18V15H14ZM8 16H12V22H8Z" />
+        </symbol>
+        <symbol id="cup" viewBox="0 0 24 24">
+          <path
+            d="M6 2H18V4H23Q23 13 16 13Q15 15 13 15V19H18V22H6V19H11V15Q9 15 8 13Q1 13 1 4H6ZM6 6H3Q4 10 7 11ZM18 6L17 11Q20 10 21 6Z"
+            fill-rule="evenodd"
+          />
+        </symbol>
+        <symbol id="sound" viewBox="0 0 24 24">
+          <path d="M1 8H6L13 2V22L6 16H1Z" />
+          <path d="M16 7Q21 12 16 17M19 3Q27 12 19 21" fill="none" stroke="currentColor" stroke-width="2" />
+        </symbol>
+        <symbol id="full" viewBox="0 0 24 24">
+          <path
+            d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"
+            stroke="currentColor"
+            stroke-width="3"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="heart" viewBox="0 0 24 24">
+          <path d="M12 22L2 12C-4 3 7-2 12 6C17-2 28 3 22 12Z" />
+        </symbol>
+      </defs>
+    </svg>
+    <div id="world" hidden>
+      <div id="view"></div>
+      <div id="rays"></div>
+      <canvas id="ground"></canvas><canvas id="torEbene"></canvas><canvas id="gl"></canvas
+      ><canvas id="ink"></canvas>
+      <div id="hurt"></div>
+      <div id="hud">
+        <div id="vitals">
+          <div>
+            <svg><use href="#heart" /></svg><strong id="hp"></strong> <span id="hpMax"></span>
+          </div>
+          <div class="meter"><div id="red"></div></div>
+          <div id="dodge"></div>
+        </div>
+        <div id="wave">
+          <small id="waveName"></small>
+          <div id="packLabel"></div>
+          <div class="meter"><div id="progress"></div></div>
+          <div id="bossStatus" hidden>
+            <div><b id="bossName">Glutkönig</b> <span id="bossHP"></span></div>
+            <div class="meter"><div id="bossFill"></div></div>
+          </div>
+        </div>
+        <div id="route">
+          <span class="burgEnd">Burg</span><canvas id="radar" width="640" height="48"></canvas
+          ><span class="torEnd">Tor</span>
+        </div>
+        <div id="front"></div>
+        <div id="points"><b id="score"></b> PKT</div>
+        <div id="mag">
+          <small id="gun"></small><span id="gunPic" aria-hidden="true"></span><strong id="ammo"></strong
+          ><span id="reserve"></span>
+          <div class="meter"><div id="rounds"></div></div>
+        </div>
+        <div id="bonus"></div>
+        <div id="hint"></div>
+        <div id="toast"></div>
+        <div id="fps"></div>
+      </div>
+    </div>
+    <main id="menu">
+      <div id="sparks"></div>
+      <div class="home">
+        <div class="logo">
+          <div class="over">
+            <i></i><svg><use href="#bolt" /></svg> TURMVERTEIDIGUNG <svg><use href="#bolt" /></svg><i></i>
+          </div>
+          <h1 data-title="Finsterfels">Finsterfels</h1>
+          <h2>Rissfeuer</h2>
+        </div>
+        <nav>
+          <button id="go" class="primary">
+            <svg><use href="#play" /></svg><span id="goLabel">Burg verteidigen</span> <em>»</em>
+          </button>
+          <button id="newGame" hidden>Neuer Feldzug</button>
+          <button id="controls">
+            <svg><use href="#key" /></svg>Steuerung
+          </button>
+          <button id="options">
+            <svg><use href="#setting" /></svg>Optionen
+          </button>
+        </nav>
+      </div>
+      <div class="foot">
+        <svg><use href="#cup" /></svg>REKORD <b id="record"></b><span></span>BESTE WELLE <b id="best"></b>
+      </div>
+    </main>
+    <div id="tools">
+      <button id="audio" aria-label="Ton umschalten" title="Ton (M)">
+        <svg><use href="#sound" /></svg></button
+      ><button id="fullBtn" title="Vollbild" aria-label="Vollbild">
+        <svg><use href="#full" /></svg></button
+      ><button id="pause" title="Pause (Esc)" aria-label="Pause" hidden>Ⅱ</button>
+    </div>
+    <section id="overlay" hidden><div id="panel"></div></section>
+    <script src="riss/musikdaten.js"></script>
+    <script src="riss/partitur.js"></script>
+    <script src="riss/three.js"></script>
+    <script src="riss/atlas.js"></script>
+    <script src="riss/buehne.js"></script>
+    <script src="riss/bau.js"></script>
+    <script src="riss/welten.js"></script>
+    <script src="riss/gegner.js"></script>
+    <script src="riss/klang.js"></script>
+    <script src="riss/portal.js"></script>
+    <script src="riss/horden.js"></script>
+    <script src="riss/fundament.js"></script>
+    <script src="riss/gefolge.js"></script>
+    <script src="riss/front.js"></script>
+    <script src="riss/trupp.js"></script>
+    <script src="riss/feldzug.js"></script>
+    <script src="riss/wacht.js"></script>
+    <script src="riss/lauf.js"></script>
+    <script src="riss/bosse.js"></script>
+    <script src="riss/dorfkunst.js"></script>
+    <script src="riss/dorfstufen.js"></script>
+    <script src="riss/helden.js"></script>
+    <script src="riss/reise.js"></script>
+    <script src="riss/spiel.js"></script>
+  </body>
+</html>

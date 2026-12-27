@@ -1,0 +1,263 @@
+﻿#world #ground {
+  width: 200%;
+  will-change: transform;
+}
+#world #wave {
+  min-width: 22vw;
+  padding: 0.32em 0.8em;
+}
+#world #waveName {
+  font-size: 0.84em;
+  letter-spacing: 0.085em;
+}
+#packLabel {
+  font-size: 0.97em;
+  color: #ffde72;
+  letter-spacing: 0.04em;
+}
+#world #objective {
+  top: 14.5%;
+  white-space: nowrap;
+  max-width: 76vw;
+  font-size: 1.28vw;
+}
+#world #route {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.56vw;
+  bottom: 4.2%;
+  left: 35.5%;
+  width: 35%;
+  padding: 0.4vw 0.8vw;
+  font: 1.28vw Ink;
+  letter-spacing: 0.05em;
+  border: 2px solid #0d0817;
+  background: #120d25ed;
+  box-shadow: -0.15em 0.19em #100c19;
+  transform: skew(-6deg);
+}
+#world #radar {
+  position: static;
+  width: 26vw;
+  height: 2.1vw;
+  flex: 1;
+  min-width: 0;
+}
+.burgEnd {
+  color: #8efdeb;
+}
+.torEnd {
+  color: #ee90ff;
+}
+#route.danger .burgEnd {
+  color: #ff7372;
+}
+#world #route.danger {
+  border-left-color: #ff5753;
+}
+#world #hint {
+  left: 53%;
+  bottom: 11%;
+  font-size: 1.1vw;
+}
+#world:not([data-mode="active"]) :is(#route, #front),
+#front:empty {
+  display: none !important;
+}
+#front {
+  position: absolute;
+  right: 2.6%;
+  top: 43%;
+  transform: skew(-6deg);
+  padding: 0.4em 0.8em;
+  font: 1.46vw Ink;
+  letter-spacing: 0.06em;
+  color: #ffdc63;
+  background: #180f26e0;
+  border: 1px solid currentColor;
+  box-shadow: -3px 4px #150f19;
+}
+#route.danger + #front {
+  left: 2.6%;
+  right: auto;
+  color: #ff8b79;
+}
+#world #bossStatus {
+  margin-top: 0.21em;
+  font-size: 1em;
+}
+#world #toast {
+  top: 22%;
+  font-size: clamp(22px, 3.55vw, 78px);
+}
+@media (min-aspect-ratio: 2/1) {
+  #world #objective {
+    top: 18%;
+  }
+  #world #toast {
+    top: 26%;
+  }
+  #world #hint {
+    bottom: 13%;
+  }
+}
+#squad {
+  position: absolute;
+  z-index: 3;
+  top: 13%;
+  left: 2.5%;
+  width: 21%;
+  font: 700 clamp(12px, 1.17vw, 24px) / 1.08 Bar;
+  color: #fff6e2;
+  pointer-events: none;
+}
+#world:not([data-mode="build"]):not([data-mode="active"]) #squad {
+  display: none;
+}
+#squad button {
+  pointer-events: auto;
+  font: inherit;
+  color: inherit;
+  padding: 0.22em 0.5em;
+}
+#squad kbd {
+  font: 1.16em Ink;
+  color: #ffdd6a;
+  padding-right: 0.15em;
+}
+.squadLine,
+.squadCall {
+  display: flex;
+  align-items: center;
+  gap: 0.24em;
+  justify-content: space-between;
+}
+.squadLine {
+  background: #140e25ea;
+  transform: skew(-6deg);
+  border: 2px solid #130b21;
+  color: #74f1dd;
+  padding: 0 0.28em 0 0.58em;
+}
+.squadLine b {
+  font: 1.14em Ink;
+  letter-spacing: 0.04em;
+}
+#squadCall button:hover,
+#squad button:hover {
+  filter: brightness(1.25);
+}
+.squadCall button {
+  background: #241538ed;
+  transform: skew(-6deg);
+  border: 2px solid #140f1f;
+  box-shadow: -0.15em 0.16em #140f1f;
+  flex: 1;
+  margin-top: 0.18em;
+}
+.squadCall strong {
+  display: block;
+  color: #ffcb6b;
+  font-size: 0.95em;
+}
+#musket strong {
+  color: #74dfff;
+}
+#squad button.costly strong {
+  color: #e69caa;
+}
+#squadInfo {
+  display: inline-block;
+  background: #130b26ea;
+  color: #ffe1a0;
+  transform: skew(-5deg);
+  padding: 0.38em 0.7em;
+  margin-top: 0.4em;
+}
+#squadInfo:empty {
+  display: none;
+}
+@media (min-aspect-ratio: 2/1) {
+  #squad {
+    top: 16%;
+  }
+}
+@media (max-width: 950px) {
+  #squad {
+    font-size: 1.23vw;
+  }
+}
+
+#bau .bp-plot:not(.bp-built) {
+  height: 16vw;
+  padding-bottom: 8.6vw;
+}
+#bau .bp-plot:not(.bp-built)::after {
+  content: "";
+  position: absolute;
+  bottom: 0.15vw;
+  left: 50%;
+  height: 8.2vw;
+  top: auto;
+  width: 0;
+  animation: none;
+  clip-path: none;
+  background: none;
+  border-left: 2px dashed #fff3bbad;
+  filter: drop-shadow(1px 1px 1px #201428);
+}
+#bau .bp-built:not(.bp-home) {
+  height: 11vw;
+}
+#bau .bp-plot:not(.bp-built)[aria-pressed="true"]::after {
+  border-color: #ffcf24;
+}
+#squad .squadCall strong {
+  font-family: Bar;
+  font-weight: bold;
+}
+#squad kbd {
+  padding: 0.02em 0.28em;
+  min-width: 0;
+  font: 1.04em Ink;
+}
+#squad .squadCall button {
+  line-height: 1.28;
+}
+
+#challenge {
+  position: absolute;
+  z-index: 3;
+  top: 19%;
+  right: 2.5%;
+  display: grid;
+  gap: 0.22em;
+  text-align: right;
+  padding: 0.42em 0.6em;
+  font: 700 clamp(12px, 1.15vw, 22px) Bar;
+  letter-spacing: 0.03em;
+  color: #ecdff0;
+  background: #160e29ed;
+  box-shadow: -0.15em 0.16em #140f1f;
+  border: 2px solid #100918;
+  transform: skew(-5deg);
+}
+#world #risk {
+  font: bold 1.09em Bar;
+  display: block;
+  min-width: 9.55vw;
+  color: #ffda50;
+  cursor: pointer;
+  background: #110d24;
+  border: 1px solid #bd9855;
+}
+#world:not([data-mode="build"]) #challenge {
+  display: none;
+}
+#panel {
+  max-height: 94vh;
+  overflow-y: auto;
+  scrollbar-color: #c49c64 #231426;
+}
