@@ -38,6 +38,7 @@ window.Welten = (() => {
   const scene = layer(view, "w-sky");
   const plate = layer(scene, "w-bild");
   const sun = layer(scene, "w-schein");
+  const farSun = layer(view, "w-gestirn");
   function bank(kind, forms) {
     const row = layer(view, "w-wind " + kind);
     const clouds = forms
@@ -280,6 +281,7 @@ window.Welten = (() => {
     view.classList.toggle("w-night", night);
     sun.style.left = u * 100 + "%";
     sun.style.top = v * 100 + "%";
+    farSun.style.top = v * 111 - 2 + "%";
     horizon.style.backgroundPosition = "center " + [0, 50, 100][region] + "%";
     plate.style.backgroundImage = 'url("' + file(r) + '")';
     lastFrame = lastDust = -1;
@@ -296,11 +298,17 @@ window.Welten = (() => {
       lastSoft = pan;
       const u = regions[id >> 1].light[id % 2][0];
       const offset = startCrop(u) + pan * 0.63;
-      const fade = clamp((pan - 0.18) / 0.57, 0, 1);
+      // Nur ein schmaler Streifen überblendet die beiden Panoramaenden.
+      // Die Silhouette links bleibt deckend, bis sie aus dem Bild läuft.
+      const edge = 1.01 - 1.62 * pan;
+      const pos = Math.max(0, 1 - (offset + 0.01 + edge + 0.177) / 1.18);
+      scene.style.maskPosition = (100 * pos).toFixed(3) + "% 0";
+      const fade = clamp((pan - 0.18) / 0.21, 0, 1);
       const blend = fade * fade * (3 - 2 * fade);
-      scene.style.opacity = String(1 - blend);
+      farSun.style.opacity = String(blend);
       horizon.style.transform = "translate3d(" + (-22 * pan).toFixed(3) + "%,0,0)";
-      state.sunX = u * 1.18 - 0.01 - startCrop(u) - pan * 0.18;
+      state.sunX = u * 1.18 - 0.01 - offset + blend * 0.41 * pan;
+      farSun.style.left = state.sunX * 100 + "%";
       scene.style.transform = "translate3d(" + ((-100 * offset) / 1.18).toFixed(4) + "%,0,0)";
       land.style.transform = "translate3d(" + ((-58 * pan) / 1.6).toFixed(4) + "%,0,0)";
       gloom.style.opacity = String(pan * pan);

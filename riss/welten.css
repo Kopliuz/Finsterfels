@@ -134,3 +134,27 @@
 #view.w-klein .w-wind.w-nah {
   display: none;
 }
+#view .w-sky {
+  mask-image: linear-gradient(90deg, black 42.5%, transparent 50%);
+  mask-size: 200% 100%;
+  mask-repeat: no-repeat;
+}
+#view .w-gestirn {
+  position: absolute;
+  width: 8vh;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  opacity: 0;
+  background: #fff6bc;
+  box-shadow:
+    0 0 4vh 1.5vh #fff18caa,
+    0 0 14vh 4vh #ffb96966;
+  filter: blur(1.5px);
+}
+#view.w-night .w-gestirn {
+  background: #c9e6ff;
+  box-shadow:
+    0 0 4vh 1.5vh #78c9ffaa,
+    0 0 14vh 4vh #66c9ff55;
+}
